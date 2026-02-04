@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Submit News - TBC News Network{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="card-title mb-0">
+                    <i class="bi bi-plus-circle"></i> Submit News Article
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('submit_news') }}">
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.title.label(class="form-label") }}
+                        {{ form.title(class="form-control" + (" is-invalid" if form.title.errors else ""), placeholder="Enter article title") }}
+                        {% if form.title.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.title.errors[0] }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.category.label(class="form-label") }}
+                        {{ form.category(class="form-select" + (" is-invalid" if form.category.errors else "")) }}
+                        {% if form.category.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.category.errors[0] }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.content.label(class="form-label") }}
+                        {{ form.content(class="form-control" + (" is-invalid" if form.content.errors else ""), rows="10", placeholder="Write your article content here...") }}
+                        {% if form.content.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.content.errors[0] }}
+                        </div>
+                        {% endif %}
+                        <div class="form-text">Write at least 20 characters for your article content.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.image_url.label(class="form-label") }}
+                        {{ form.image_url(class="form-control", placeholder="https://example.com/image.jpg") }}
+                        <div class="form-text">Optional: Provide an image URL for your article.</div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <h5 class="alert-heading"><i class="bi bi-info-circle"></i> Submission Guidelines</h5>
+                        <ul class="mb-0">
+                            <li>Articles will be reviewed by our admin team before publication</li>
+                            <li>Ensure your content is original and factually accurate</li>
+                            <li>No hate speech, misinformation, or plagiarized content</li>
+                            <li>Articles typically get reviewed within 24 hours</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary me-md-2">Cancel</a>
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Home - TBC News Network{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section bg-primary text-white rounded p-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold">Welcome to TBC News Network</h1>
+            <p class="lead">Stay updated with the latest news from around the world. Our platform brings you verified news from trusted sources and community contributors.</p>
+            {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">Join Our Community</a>
+            <a href="{{ url_for('submit_news') }}" class="btn btn-outline-light btn-lg">Submit News</a>
+            {% else %}
+            <a href="{{ url_for('submit_news') }}" class="btn btn-light btn-lg">Submit Your News</a>
+            {% endif %}
+        </div>
+        <div class="col-md-4 text-center">
+            <i class="bi bi-newspaper display-1"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Featured News -->
+<h2 class="mb-4">Featured News</h2>
+
+<div class="row mb-5">
+    {% if articles %}
+        {% for article in articles %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if article.image_url %}
+                <img src="{{ article.image_url }}" class="card-img-top" alt="{{ article.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-newspaper text-white display-4"></i>
+                </div>
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <span class="badge bg-{{
+                        'primary' if article.category == 'technology' else
+                        'success' if article.category == 'sports' else
+                        'warning' if article.category == 'business' else
+                        'danger' if article.category == 'politics' else
+                        'info' if article.category == 'health' else
+                        'dark'
+                    }} mb-2">{{ article.category|title }}</span>
+                    <h5 class="card-title">{{ article.title }}</h5>
+                    <p class="card-text flex-grow-1">{{ article.content[:100] }}...</p>
+                    <div class="mt-auto">
+                        <small class="text-muted">
+                            By {{ article.author.username }} • {{ article.created_at.strftime('%B %d, %Y') }}
+                        </small>
+                        <a href="{{ url_for('articles') }}" class="btn btn-outline-primary btn-sm mt-2">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            No articles yet. Be the first to submit news!
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Categories -->
+<h2 class="mb-4">Browse by Category</h2>
+<div class="row mb-5">
+    <div class="col-md-2 col-sm-4 col-6 mb-3">
+        <a href="{{ url_for('articles', category='technology') }}" class="text-decoration-none">
+            <div class="card text-center p-3 hover-shadow">
+                <i class="bi bi-laptop display-6 text-primary"></i>
+                <h5 class="mt-2">Technology</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-2 col-sm-4 col-6 mb-3">
+        <a href="{{ url_for('articles', category='politics') }}" class="text-decoration-none">
+            <div class="card text-center p-3 hover-shadow">
+                <i class="bi bi-building display-6 text-danger"></i>
+                <h5 class="mt-2">Politics</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-2 col-sm-4 col-6 mb-3">
+        <a href="{{ url_for('articles', category='sports') }}" class="text-decoration-none">
+            <div class="card text-center p-3 hover-shadow">
+                <i class="bi bi-trophy display-6 text-success"></i>
+                <h5 class="mt-2">Sports</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-2 col-sm-4 col-6 mb-3">
+        <a href="{{ url_for('articles', category='business') }}" class="text-decoration-none">
+            <div class="card text-center p-3 hover-shadow">
+                <i class="bi bi-graph-up display-6 text-warning"></i>
+                <h5 class="mt-2">Business</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-2 col-sm-4 col-6 mb-3">
+        <a href="{{ url_for('articles', category='health') }}" class="text-decoration-none">
+            <div class="card text-center p-3 hover-shadow">
+                <i class="bi bi-heart-pulse display-6 text-info"></i>
+                <h5 class="mt-2">Health</h5>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-2 col-sm-4 col-6 mb-3">
+        <a href="{{ url_for('articles', category='entertainment') }}" class="text-decoration-none">
+            <div class="card text-center p-3 hover-shadow">
+                <i class="bi bi-film display-6 text-dark"></i>
+                <h5 class="mt-2">Entertainment</h5>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- How It Works -->
+<div class="row bg-light rounded p-4 mb-5">
+    <div class="col-12 text-center mb-4">
+        <h2>How It Works</h2>
+        <p class="lead">Contribute to our news network in 3 simple steps</p>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+            <h3 class="mb-0">1</h3>
+        </div>
+        <h4>Register</h4>
+        <p>Create your free account to become a contributor</p>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+            <h3 class="mb-0">2</h3>
+        </div>
+        <h4>Submit News</h4>
+        <p>Write and submit your news articles</p>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+            <h3 class="mb-0">3</h3>
+        </div>
+        <h4>Get Published</h4>
+        <p>After admin approval, your article goes live!</p>
+    </div>
+</div>
+{% endblock %}

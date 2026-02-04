@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}All Articles - TBC News Network{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>All News Articles</h1>
+    <a href="{{ url_for('submit_news') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Submit News
+    </a>
+</div>
+
+<!-- Category Filter -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Filter by Category</h5>
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('articles', category='all') }}"
+               class="btn btn-outline-primary {% if category == 'all' %}active{% endif %}">
+                All Categories
+            </a>
+            <a href="{{ url_for('articles', category='technology') }}"
+               class="btn btn-outline-primary {% if category == 'technology' %}active{% endif %}">
+                Technology
+            </a>
+            <a href="{{ url_for('articles', category='politics') }}"
+               class="btn btn-outline-primary {% if category == 'politics' %}active{% endif %}">
+                Politics
+            </a>
+            <a href="{{ url_for('articles', category='sports') }}"
+               class="btn btn-outline-primary {% if category == 'sports' %}active{% endif %}">
+                Sports
+            </a>
+            <a href="{{ url_for('articles', category='business') }}"
+               class="btn btn-outline-primary {% if category == 'business' %}active{% endif %}">
+                Business
+            </a>
+            <a href="{{ url_for('articles', category='health') }}"
+               class="btn btn-outline-primary {% if category == 'health' %}active{% endif %}">
+                Health
+            </a>
+            <a href="{{ url_for('articles', category='entertainment') }}"
+               class="btn btn-outline-primary {% if category == 'entertainment' %}active{% endif %}">
+                Entertainment
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Articles List -->
+{% if articles %}
+<div class="row">
+    {% for article in articles %}
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    {% if article.image_url %}
+                    <img src="{{ article.image_url }}" class="img-fluid rounded-start h-100" alt="{{ article.title }}" style="object-fit: cover;">
+                    {% else %}
+                    <div class="bg-secondary h-100 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-newspaper text-white display-4"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body h-100 d-flex flex-column">
+                        <span class="badge bg-{{
+                            'primary' if article.category == 'technology' else
+                            'success' if article.category == 'sports' else
+                            'warning' if article.category == 'business' else
+                            'danger' if article.category == 'politics' else
+                            'info' if article.category == 'health' else
+                            'dark'
+                        }} mb-2">{{ article.category|title }}</span>
+                        <h5 class="card-title">{{ article.title }}</h5>
+                        <p class="card-text flex-grow-1">{{ article.content[:150] }}...</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-person"></i> {{ article.author.username }} •
+                                    <i class="bi bi-calendar"></i> {{ article.created_at.strftime('%B %d, %Y') }}
+                                </small>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read Full Article</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <h4 class="alert-heading">No Articles Found</h4>
+    <p>There are no articles in this category yet. {% if not current_user.is_authenticated %}<a href="{{ url_for('login') }}" class="alert-link">Login</a> or <a href="{{ url_for('register') }}" class="alert-link">register</a> to be the first to submit news!{% else %}Be the first to <a href="{{ url_for('submit_news') }}" class="alert-link">submit news</a> in this category!{% endif %}</p>
+</div>
+{% endif %}
+
+<!-- Pagination (if needed) -->
+{% if articles|length >= 6 %}
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+        <li class="page-item disabled">
+            <a class="page-link" href="#" tabindex="-1">Previous</a>
+        </li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item">
+            <a class="page-link" href="#">Next</a>
+        </li>
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
